@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Claudia Esthetics · Client forms</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#221a14;--mute:#6f6257;--line:#e6ddd0;--gold:#9a7330;--goldbg:#f3e8d3;--warn:#9c3b12;--warnbg:#fbe9df;--band:#2a201a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--band);color:#f3ebe0;text-align:center;padding:22px 16px}
+header .n{font-family:Georgia,"Times New Roman",serif;font-size:28px;letter-spacing:.12em}
+header .t{font-size:12px;letter-spacing:.18em;color:#cbb89c;margin-top:4px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}
+h1{font-size:30px;margin:10px 0}h2{font-size:22px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+label.f{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px}
+.grid{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+.opts input,.ack input{width:22px;height:22px;flex:none;margin:0}
+.q{margin:14px 0 0}.q>.qt{font-size:15px}
+.ack{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ack input{margin-top:2px}
+.btn{min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:disabled{opacity:.55}
+.muted{color:var(--mute);font-size:14px}
+.err{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0}
+.lang{display:flex;justify-content:flex-end;gap:8px}
+.legal{white-space:pre-wrap;font-size:15px}
+canvas{width:100%;max-width:560px;height:180px;border:1px dashed var(--gold);border-radius:12px;background:#fff;touch-action:none;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.req::after{content:" *";color:var(--warn)}
+</style>
+</head>
+<body>
+<header><div class="n">CLAUDIA ESTHETICS</div><div class="t">ENHANCING YOUR NATURAL GLOW, INSIDE AND OUT.</div></header>
+<main id="main"><p class="muted">Loading…</p></main>
+<script>
+{
+const SB_URL = 'https://bdlxhwzeurfvrqnnzxvy.supabase.co';
+const SB_KEY = 'sb_publishable_FH2_dAXHAtJg258QzGtFZA_4aKg36D7';
+const VERSION = 'forms-2026-12-19';
+
+const T = {
+ en:{hi:'Hi',intro:'Please complete your forms below. It takes about 10 minutes. Your answers go straight to Claudia’s private, password-protected client file and are used only for your care.',privacy:'Privacy: your personal and health information is protected under Florida law (section 501.171, Florida Statutes). It is never sold or shared except when the law requires it.',bad:'This link has expired or was already used. Please ask Claudia Esthetics for a new link.',client:'Client information',sign:'Signature',signnote:'By signing below I confirm that everything I entered is true and complete, and my signature applies to each form listed above.',name:'Type your full name',clear:'Clear',submit:'Submit my forms',sending:'Sending…',done:'Thank you! Your forms were sent to Claudia Esthetics. You can close this page.',missing:'Please complete the required items marked with *.',sigreq:'Please sign in the box.',minor:'The client is under 18. A parent or legal guardian must complete and sign.',gname:'Parent or guardian full name',grel:'Relationship to client',yes:'Yes',no:'No',fail:'Something went wrong sending your forms. Please check your connection and try again.',ack:'Please check every box in the consent sections.',forms:'Forms in this link',agree:'I agree'},
+ pt:{hi:'Olá',intro:'Por favor, preencha seus formulários abaixo. Leva cerca de 10 minutos. Suas respostas vão direto para a ficha privada e protegida por senha da Claudia e são usadas apenas para o seu atendimento.',privacy:'Privacidade: suas informações pessoais e de saúde são protegidas pela lei da Flórida (seção 501.171 dos Estatutos da Flórida). Nunca são vendidas nem compartilhadas, salvo quando a lei exigir.',bad:'Este link expirou ou já foi usado. Peça um novo link à Claudia Esthetics.',client:'Informações da cliente',sign:'Assinatura',signnote:'Ao assinar abaixo, confirmo que tudo o que preenchi é verdadeiro e completo, e minha assinatura vale para cada formulário listado acima.',name:'Digite seu nome completo',clear:'Limpar',submit:'Enviar meus formulários',sending:'Enviando…',done:'Obrigada! Seus formulários foram enviados à Claudia Esthetics. Você já pode fechar esta página.',missing:'Preencha os itens obrigatórios marcados com *.',sigreq:'Assine no quadro, por favor.',minor:'A cliente é menor de 18 anos. Pai, mãe ou responsável legal deve preencher e assinar.',gname:'Nome completo do responsável',grel:'Parentesco',yes:'Sim',no:'Não',fail:'Algo deu errado no envio. Verifique sua conexão e tente novamente.',ack:'Marque todas as caixas nas seções de consentimento.',forms:'Formulários neste link',agree:'Concordo'}
+};
+const FORMS = {
+ F001:['Client Intake Form (CE-F001)','Ficha de Cadastro da Cliente (CE-F001)'],
+ F003:['Client Health & Skin History (CE-F003)','Histórico de Saúde e Pele (CE-F003)'],
+ F004:['Facial Consent (CE-F004)','Consentimento para Facial (CE-F004)'],
+ F007:['Dermaplaning Consent & Intake (CE-F007)','Consentimento e Ficha de Dermaplaning (CE-F007)']
+};
+const YN=[['Yes','Sim'],['No','Não']];
+/* question bank: [key, forms, type, en, pt, options[[en,pt]], required] */
+const SECTIONS = [
+ ['Contact','Contato',[
+  ['address',['F001'],'text','Street address','Endereço'],
+  ['city',['F001'],'text','City','Cidade'],['state',['F001'],'text','State','Estado'],['zip',['F001'],'text','ZIP','CEP'],
+  ['gender',['F001'],'radio','Gender','Gênero',[['Female','Feminino'],['Male','Masculino'],['Non-binary','Não binário'],['Prefer not to say','Prefiro não dizer']]],
+  ['emergency_name',['F001','F003'],'text','Emergency contact name','Contato de emergência (nome)',null,true],
+  ['emergency_phone',['F001','F003'],'tel','Emergency contact phone','Contato de emergência (telefone)',null,true],
+  ['source',['F001'],'radio','How did you hear about us?','Como nos conheceu?',[['Referral','Indicação'],['Social media','Redes sociais'],['Google','Google'],['ClassPass','ClassPass'],['Other','Outro']]],
+  ['source_other',['F001'],'text','If other or referral, please specify','Se outro ou indicação, especifique']
+ ]],
+ ['Your skin','Sua pele',[
+  ['concerns',['F001','F003','F004','F007'],'checks','Skin concerns (check all that apply)','Preocupações com a pele (marque todas que se aplicam)',[['Acne / breakouts','Acne / espinhas'],['Aging / wrinkles','Envelhecimento / rugas'],['Fine lines','Linhas finas'],['Hyperpigmentation','Hiperpigmentação'],['Melasma','Melasma'],['Sun spots / brown spots','Manchas de sol'],['Uneven skin tone','Tom de pele irregular'],['Uneven / rough texture','Textura irregular / áspera'],['Acne scars / scarring','Cicatrizes de acne'],['Rosacea','Rosácea'],['Redness','Vermelhidão'],['Broken capillaries','Vasinhos'],['Sensitivity','Sensibilidade'],['Dryness / flaky skin','Ressecamento / descamação'],['Dehydration','Desidratação'],['Oily skin / shine','Oleosidade / brilho'],['Congestion / blackheads / whiteheads','Cravos / poros obstruídos'],['Large pores','Poros dilatados'],['Milia','Milium'],['Dull skin','Pele opaca'],['Sagging / loose skin','Flacidez'],['Sun damage','Danos do sol'],['Peach fuzz','Penugem'],['Other','Outro']]],
+  ['concerns_other',['F001','F003','F004','F007'],'text','Other concern (describe)','Outra preocupação (descreva)'],
+  ['skin_type',['F001','F003'],'radio','How would you describe your skin type?','Como você descreveria seu tipo de pele?',[['Normal','Normal'],['Dry','Seca'],['Oily','Oleosa'],['Combination','Mista'],['Sensitive','Sensível']]],
+  ['characteristics',['F003'],'checks','Skin characteristics','Características da pele',[['Dehydrated','Desidratada'],['Mature','Madura'],['Congested','Congestionada'],['Reactive','Reativa'],['Thick','Espessa'],['Thin','Fina'],['Pigmented','Pigmentada'],['Other','Outra']]],
+  ['characteristics_other',['F003'],'text','Other characteristic','Outra característica'],
+  ['sensitive',['F007'],'radio','Do you have sensitive skin?','Você tem pele sensível?',YN],
+  ['goals',['F001','F003','F007'],'textarea','What are your skincare / treatment goals?','Quais são seus objetivos para a pele / tratamento?']
+ ]],
+ ['Current skincare routine','Rotina de cuidados atual',[
+  ['routine_cleanser',['F003'],'text','Cleanser','Sabonete / limpador'],['routine_toner',['F003'],'text','Toner','Tônico'],
+  ['routine_serum',['F003'],'text','Serum','Sérum'],['routine_moisturizer',['F003'],'text','Moisturizer','Hidratante'],
+  ['routine_spf',['F003'],'text','SPF','Protetor solar'],['routine_retinoids',['F003'],'text','Retinol / retinoids','Retinol / retinoides'],
+  ['routine_exfoliant',['F003'],'text','Exfoliant (type)','Esfoliante (tipo)'],['routine_other',['F003'],'text','Other products','Outros produtos'],
+  ['actives',['F007'],'radio','Do you use exfoliants, retinoids or active skincare?','Você usa esfoliantes, retinoides ou ativos?',YN],
+  ['actives_list',['F007'],'text','If yes, please list','Se sim, liste'],
+  ['wax_face',['F004','F007'],'radio','Do you use depilatories or wax on your face? (Discontinue 5 days before and after treatment)','Você usa depilatórios ou cera no rosto? (Suspenda 5 dias antes e depois do tratamento)',YN],
+  ['wax_last',['F007'],'text','If yes, when was the last use?','Se sim, quando foi a última vez?']
+ ]],
+ ['Previous treatments','Tratamentos anteriores',[
+  ['prev_any',['F001'],'radio','Have you had professional facial treatments before?','Já fez tratamentos faciais profissionais?',YN],
+  ['prev_list',['F003'],'checks','Previous skin treatments (check all that apply)','Tratamentos anteriores (marque todos)',[['Facial','Limpeza / facial'],['Chemical peel','Peeling químico'],['Microneedling','Microagulhamento'],['Nano needling','Nanoagulhamento'],['Dermaplaning','Dermaplaning'],['Microdermabrasion','Microdermoabrasão'],['Laser','Laser'],['IPL / BBL','Luz pulsada (IPL / BBL)'],['Radiofrequency','Radiofrequência'],['Microcurrent','Microcorrente'],['PRP','PRP'],['Botox','Botox'],['Dermal fillers','Preenchimento'],['Other','Outro']]],
+  ['prev_details',['F001','F003'],'text','Details / other treatments','Detalhes / outros tratamentos'],
+  ['prev_recent_date',['F003'],'text','Date of most recent treatment','Data do tratamento mais recente'],
+  ['peel_device',['F004'],'radio','Have you ever had a chemical peel or any procedure with a medical device?','Já fez peeling químico ou procedimento com aparelho médico?',YN],
+  ['peel_14',['F004'],'radio','Have you had a chemical peel or device procedure in the last 14 days?','Fez peeling químico ou procedimento com aparelho nos últimos 14 dias?',YN],
+  ['laser_surgery',['F004'],'radio','Have you recently had laser resurfacing or facial surgery?','Fez recentemente laser ou cirurgia facial?',YN]
+ ]],
+ ['Health','Saúde',[
+  ['conditions',['F007'],'checks','Do you currently have, or have you ever had, any of the following?','Você tem ou já teve alguma destas condições?',[['Diabetes','Diabetes'],['High blood pressure','Pressão alta'],['Heart disease','Doença cardíaca'],['Autoimmune disease','Doença autoimune'],['Epilepsy / seizures','Epilepsia / convulsões'],['Thyroid disorder','Problema de tireoide'],['Cancer','Câncer'],['Hepatitis','Hepatite'],['HIV / AIDS','HIV / AIDS'],['Blood clotting disorder','Distúrbio de coagulação'],['Keloid scarring','Queloide'],['Poor wound healing','Cicatrização lenta'],['None of the above','Nenhuma das anteriores'],['Other','Outra']]],
+  ['conditions_other',['F007'],'text','Other condition','Outra condição'],
+  ['physician',['F001'],'radio','Are you currently under the care of a physician?','Está sob cuidados médicos atualmente?',YN],
+  ['physician_details',['F001'],'text','If yes, please explain','Se sim, explique'],
+  ['isotretinoin',['F004'],'radio','Have you ever had Accutane (isotretinoin) therapy? (If currently using it, consult your prescribing physician.)','Já fez tratamento com Roacutan (isotretinoína)? (Se usa atualmente, consulte seu médico.)',YN,true],
+  ['cold_sores',['F004','F007'],'radio','Do you get cold sores / fever blisters?','Você tem herpes labial?',YN,true],
+  ['medications',['F001','F004'],'radio','Are you taking any medications or supplements, topical or otherwise? (e.g., tretinoin/Retin-A, Renova, Differin, Tazorac, Avage, EpiDuo, Ziana)','Usa algum medicamento ou suplemento, tópico ou oral? (ex.: tretinoína, Differin, Tazorac, EpiDuo)',YN,true],
+  ['medications_list',['F001','F003','F004'],'textarea','Medications: name, how long, and strength','Medicamentos: nome, há quanto tempo e concentração'],
+  ['allergies_yn',['F001'],'radio','Do you have any allergies?','Você tem alguma alergia?',YN,true],
+  ['allergy_checks',['F004'],'checks','Allergies / sensitivities (check all that apply)','Alergias / sensibilidades (marque todas)',[['Apples','Maçã'],['Milk','Leite'],['Citrus','Frutas cítricas'],['Grapes','Uva'],['Aloe vera','Babosa (aloe vera)'],['Aspirin','Aspirina'],['Perfumes','Perfumes'],['Latex','Látex'],['Hydroquinone','Hidroquinona'],['Mushrooms','Cogumelos'],['None','Nenhuma'],['Other','Outra']]],
+  ['allergies',['F001','F003','F004'],'textarea','List any allergies or sensitivities','Liste alergias ou sensibilidades'],
+  ['product_reaction',['F004'],'textarea','Have you ever used a product that caused a bad reaction? Describe.','Algum produto já causou reação ruim? Descreva.'],
+  ['female',['F003'],'checks','Female clients (check all that apply)','Clientes mulheres (marque todas)',[['Pregnant','Grávida'],['Nursing','Amamentando'],['Hormonal changes','Alterações hormonais'],['Perimenopause','Perimenopausa'],['Menopause','Menopausa'],['Using birth control','Usa anticoncepcional'],['None','Nenhuma'],['Not applicable','Não se aplica']]]
+ ]],
+ ['Lifestyle','Estilo de vida',[
+  ['smoke',['F001','F003','F007'],'radio','Do you smoke?','Você fuma?',YN],
+  ['vape',['F001','F007'],'radio','Do you vape?','Você usa vape?',YN],
+  ['alcohol',['F001','F003','F007'],'radio','Do you consume alcohol?','Você consome álcool?',[['Never','Nunca'],['Occasionally','Ocasionalmente'],['Frequently','Frequentemente']]],
+  ['water',['F003'],'text','Water intake (glasses per day)','Água (copos por dia)'],
+  ['exercise',['F003'],'text','Exercise (times per week)','Exercícios (vezes por semana)'],
+  ['sleep',['F003'],'text','Sleep (hours per night)','Sono (horas por noite)'],
+  ['stress',['F003'],'radio','Stress level','Nível de estresse',[['Low','Baixo'],['Moderate','Moderado'],['High','Alto']]],
+  ['daily_spf',['F003'],'radio','Do you wear SPF daily?','Usa protetor solar todo dia?',YN],
+  ['sun',['F003'],'radio','Sun exposure','Exposição ao sol',[['Low','Baixa'],['Moderate','Moderada'],['High','Alta']]],
+  ['tanning',['F007'],'radio','Do you use self-tanners or tanning beds?','Usa autobronzeador ou câmara de bronzeamento?',YN],
+  ['additional',['F001'],'textarea','Anything else about your health, lifestyle or skin your esthetician should know?','Algo mais sobre sua saúde, estilo de vida ou pele que sua esteticista deve saber?']
+ ]]
+];
+/* consent sections: verbatim from Claudia's forms */
+const CONSENTS = {
+ F001:{en:['Client Intake — confirmation',['I confirm that the information provided is true and complete to the best of my knowledge. I understand it is my responsibility to inform my esthetician of any changes in my health, medications, or skincare routine. I consent to receive professional skincare treatments based on this information.']],
+       pt:['Ficha de Cadastro — confirmação',['Confirmo que as informações fornecidas são verdadeiras e completas, até onde sei. Entendo que é minha responsabilidade informar minha esteticista sobre qualquer mudança na minha saúde, medicamentos ou rotina de cuidados. Autorizo receber tratamentos profissionais de pele com base nestas informações.']]},
+ F003:{en:['Health & Skin History — confirmation',['I confirm that the health and skin history I provided is true and complete.']],
+       pt:['Histórico de Saúde e Pele — confirmação',['Confirmo que o histórico de saúde e pele que forneci é verdadeiro e completo.']]},
+ F004:{en:['Facial Consent',[
+  'I understand that the purpose of this facial treatment is to improve the overall condition and appearance of my skin. I acknowledge that results may vary from person to person.',
+  'I have honestly disclosed my medical history, current medications, allergies, and skin care products used. I understand that withholding information may lead to complications.',
+  'I understand that extended direct sun exposure is prohibited while I am undergoing treatment, and the daily use of sunscreen protection with a minimum SPF of 30 is mandatory.',
+  'I agree to refrain from tanning in tanning beds or outdoors while I am undergoing treatment, and during the 14 days prior to and following the end of the treatment. This practice should be discontinued due to the increased risk of skin cancer and signs.',
+  'I have not had any other chemical peel of any kind within 14 days of this treatment. I understand I cannot have another chemical peel within 14 days of this treatment, whether it is performed at this location or any other location.',
+  'I understand that I should follow my clinician’s recommendations for post-procedure skin care to minimize side effects and maximize results.',
+  'I understand I may or may not actually peel and that each case is individual. I understand that the amount of peeling does not correlate with degree of improvement.',
+  'I understand that to achieve maximum results, I may need several treatments.',
+  'I understand that although complications are very rare, sometimes they may occur, and that prompt treatment is necessary. In the event of complications, I will immediately contact the clinician who performed the treatment.',
+  'Prior to receiving treatment, I have been candid in revealing any condition that may have bearing on this procedure, such as: pregnancy (if so, consult your physician prior to treatment), recent facial surgery, allergies, tendency to cold sores/fever blisters, or use of topical and/or oral retinoid treatments.',
+  'I understand there may be some degree of discomfort such as tingling, pin-prickling sensation, heat or tightness during the treatment.',
+  'I understand there are no guarantees as to the results of this treatment, due to many variables, such as: age, condition of skin, sun damage, smoking, climate, etc.',
+  'Disclosure agreement: I agree to inform my esthetician of any changes in my medical history, medications, or skin condition prior to my next appointment.',
+  'I have had the opportunity to ask questions about this treatment and all of my questions have been answered to my satisfaction.']],
+  pt:['Consentimento para Facial',[
+  'Entendo que o objetivo deste tratamento facial é melhorar a condição e a aparência geral da minha pele. Reconheço que os resultados podem variar de pessoa para pessoa.',
+  'Informei com sinceridade meu histórico médico, medicamentos atuais, alergias e produtos de pele que uso. Entendo que omitir informações pode levar a complicações.',
+  'Entendo que a exposição prolongada e direta ao sol é proibida durante o tratamento, e que o uso diário de protetor solar com FPS mínimo de 30 é obrigatório.',
+  'Concordo em não me bronzear em câmaras ou ao ar livre durante o tratamento, e nos 14 dias antes e depois do fim do tratamento. Essa prática deve ser interrompida pelo maior risco de câncer de pele e de sinais.',
+  'Não fiz nenhum outro peeling químico de qualquer tipo nos 14 dias antes deste tratamento. Entendo que não posso fazer outro peeling químico nos 14 dias após este tratamento, seja neste local ou em qualquer outro.',
+  'Entendo que devo seguir as recomendações da profissional para os cuidados pós-procedimento, para minimizar efeitos colaterais e maximizar os resultados.',
+  'Entendo que posso ou não descamar e que cada caso é individual. Entendo que a quantidade de descamação não corresponde ao grau de melhora.',
+  'Entendo que, para resultados máximos, posso precisar de várias sessões.',
+  'Entendo que, embora complicações sejam muito raras, elas podem ocorrer e o tratamento imediato é necessário. Em caso de complicações, entrarei em contato imediatamente com a profissional que realizou o tratamento.',
+  'Antes do tratamento, informei com franqueza qualquer condição que possa influenciar este procedimento, como: gravidez (nesse caso, consulte seu médico antes), cirurgia facial recente, alergias, tendência a herpes labial ou uso de retinoides tópicos e/ou orais.',
+  'Entendo que pode haver algum desconforto, como formigamento, sensação de picadas, calor ou repuxamento durante o tratamento.',
+  'Entendo que não há garantias quanto aos resultados deste tratamento, devido a muitas variáveis, como idade, condição da pele, danos do sol, tabagismo, clima etc.',
+  'Acordo de informação: concordo em informar minha esteticista sobre qualquer mudança no meu histórico médico, medicamentos ou condição da pele antes da próxima consulta.',
+  'Tive a oportunidade de fazer perguntas sobre este tratamento e todas foram respondidas de forma satisfatória.']]},
+ F007:{en:['Dermaplaning Consent',[
+  'I understand that dermaplaning removes surface skin cells and fine facial hair. Temporary redness, tenderness, dryness or irritation may occur. Other possible effects include minor nicks, breakouts, infection, changes in skin color or scarring. Individual results vary and are not guaranteed.',
+  'I have disclosed my relevant medical history, medications, allergies, skincare products and recent treatments. My esthetician will assess my skin and may postpone or modify the treatment if needed.',
+  'I agree to follow the pre- and post-care instructions provided, including moisturizing and using broad-spectrum sunscreen SPF 30 or higher. I will contact my esthetician about concerns and seek medical care for persistent or worsening symptoms.',
+  'I have had the opportunity to ask questions about the treatment, risks, benefits and alternatives. I voluntarily consent to dermaplaning and understand that I may ask to stop at any time.']],
+  pt:['Consentimento para Dermaplaning',[
+  'Entendo que o dermaplaning remove células superficiais da pele e pelos finos do rosto. Podem ocorrer vermelhidão, sensibilidade, ressecamento ou irritação temporários. Outros efeitos possíveis incluem pequenos cortes, espinhas, infecção, alterações na cor da pele ou cicatrizes. Os resultados variam e não são garantidos.',
+  'Informei meu histórico médico relevante, medicamentos, alergias, produtos de pele e tratamentos recentes. Minha esteticista vai avaliar minha pele e pode adiar ou modificar o tratamento se necessário.',
+  'Concordo em seguir as instruções de pré e pós-cuidados fornecidas, incluindo hidratar e usar protetor solar de amplo espectro FPS 30 ou maior. Entrarei em contato com minha esteticista se tiver dúvidas e procurarei atendimento médico para sintomas persistentes ou que piorem.',
+  'Tive a oportunidade de fazer perguntas sobre o tratamento, riscos, benefícios e alternativas. Autorizo voluntariamente o dermaplaning e entendo que posso pedir para parar a qualquer momento.']]}
+};
+const PHOTO = {en:['Photo consent (Facial Consent)','I consent to having photographs taken before, during, and after my treatment for the purpose of documenting my results and for educational or marketing use.'],pt:['Consentimento de fotos (Consentimento para Facial)','Autorizo fotos antes, durante e depois do meu tratamento para documentar meus resultados e para uso educativo ou de divulgação.']};
+
+const main=document.getElementById('main');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='pt', inv=null, token='';
+const L=k=>T[lang][k];
+const pick=(en,pt)=>lang==='pt'?pt:en;
+
+async function rpc(fn,args){
+  const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function ageOf(d){ if(!d) return null; const b=new Date(d+'T12:00'),n=new Date(); let a=n.getFullYear()-b.getFullYear(); if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate())) a--; return a; }
+
+function field(q){
+  const [k,forms,type,en,pt,opts,req]=q; const label=pick(en,pt); const rq=req?' req':'';
+  if(type==='radio') return `<div class="q"><div class="qt${rq}">${esc(label)}</div><div class="opts">${opts.map(o=>`<label><input type="radio" name="${k}" value="${esc(o[0])}"><span>${esc(pick(o[0],o[1]))}</span></label>`).join('')}</div></div>`;
+  if(type==='checks') return `<div class="q"><div class="qt${rq}">${esc(label)}</div><div class="opts">${opts.map(o=>`<label><input type="checkbox" name="${k}" value="${esc(o[0])}"><span>${esc(pick(o[0],o[1]))}</span></label>`).join('')}</div></div>`;
+  if(type==='textarea') return `<label class="f${rq}" for="q_${k}">${esc(label)}</label><textarea id="q_${k}" name="${k}"></textarea>`;
+  return `<label class="f${rq}" for="q_${k}">${esc(label)}</label><input id="q_${k}" name="${k}" type="${type==='tel'?'tel':'text'}">`;
+}
+function render(){
+  const forms=inv.forms;
+  const secs=SECTIONS.map(([en,pt,qs])=>[en,pt,qs.filter(q=>q[1].some(f=>forms.includes(f)))]).filter(s=>s[2].length);
+  main.innerHTML=`
+  <div class="lang"><button class="btn" id="lb" type="button">${lang==='pt'?'English':'Português'}</button></div>
+  <h1>${esc(L('hi'))}${inv.first?', '+esc(inv.first):''}!</h1>
+  <p>${esc(L('intro'))}</p>
+  <p class="muted">${esc(L('forms'))}: ${forms.map(f=>esc(pick(...FORMS[f]))).join(' · ')}</p>
+  <p class="muted">${esc(L('privacy'))}</p>
+  <form id="fm" novalidate>
+  <div class="card"><h2>${esc(L('client'))}</h2><div class="grid">
+    <div><label class="f req" for="c_name">${esc(pick('Full name','Nome completo'))}</label><input id="c_name" name="full_name" autocomplete="name"></div>
+    <div><label class="f req" for="c_dob">${esc(pick('Date of birth','Data de nascimento'))}</label><input id="c_dob" name="dob" type="date"></div>
+    <div><label class="f req" for="c_phone">${esc(pick('Phone','Telefone'))}</label><input id="c_phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div><label class="f req" for="c_email">${esc(pick('Email','E-mail'))}</label><input id="c_email" name="email" type="email" autocomplete="email"></div>
+  </div></div>
+  ${secs.map(([en,pt,qs])=>`<div class="card"><h2>${esc(pick(en,pt))}</h2>${qs.map(field).join('')}</div>`).join('')}
+  ${forms.filter(f=>CONSENTS[f]).map(f=>{ const [title,items]=CONSENTS[f][lang]; return `<div class="card"><h2>${esc(title)}</h2>${items.map((s,i)=>`<label class="ack"><input type="checkbox" data-ack="${f}" data-i="${i}"><span>${esc(s)}</span></label>`).join('')}
+    ${f==='F004'?`<div class="q"><div class="qt req">${esc(PHOTO[lang][0])}</div><p class="legal">${esc(PHOTO[lang][1])}</p><div class="opts"><label><input type="radio" name="photo_consent" value="Yes"><span>${esc(pick('Yes, I consent','Sim, autorizo'))}</span></label><label><input type="radio" name="photo_consent" value="No"><span>${esc(pick('No, I do not consent','Não autorizo'))}</span></label></div></div>`:''}</div>`; }).join('')}
+  <div class="card" id="guard" hidden><div class="err">${esc(L('minor'))}</div><div class="grid"><div><label class="f req" for="g_name">${esc(L('gname'))}</label><input id="g_name"></div><div><label class="f req" for="g_rel">${esc(L('grel'))}</label><input id="g_rel"></div></div></div>
+  <div class="card"><h2>${esc(L('sign'))}</h2><p>${esc(L('signnote'))}</p>
+    <label class="f req" for="s_name">${esc(L('name'))}</label><input id="s_name" autocomplete="off">
+    <label class="f req">${esc(L('sign'))}</label><canvas id="sig" width="1120" height="360"></canvas>
+    <p><button class="btn" type="button" id="clr">${esc(L('clear'))}</button></p>
+    <div id="msg"></div>
+    <button class="btn pri" type="submit" id="go">${esc(L('submit'))}</button>
+  </div>
+  </form>`;
+  document.getElementById('lb').onclick=()=>{ const keep=collect(); lang=lang==='pt'?'en':'pt'; render(); restore(keep); };
+  document.getElementById('c_dob').addEventListener('change',e=>{ const a=ageOf(e.target.value); document.getElementById('guard').hidden=!(a!==null&&a<18); });
+  initSig();
+  document.getElementById('clr').onclick=()=>{ const c=document.getElementById('sig'); c.getContext('2d').clearRect(0,0,c.width,c.height); strokes=0; };
+  document.getElementById('fm').addEventListener('submit',submit);
+}
+let strokes=0;
+function initSig(){
+  const cv=document.getElementById('sig'), x=cv.getContext('2d'); x.lineWidth=5; x.lineCap='round'; x.strokeStyle='#111'; strokes=0;
+  let down=false,last=null; const pos=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; };
+  cv.addEventListener('pointerdown',e=>{ down=true; last=pos(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',e=>{ if(!down) return; const p=pos(e); x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); last=p; strokes++; });
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>down=false));
+}
+function collect(){
+  const fm=document.getElementById('fm'); const o={};
+  fm.querySelectorAll('input[name],textarea[name]').forEach(e=>{
+    if(e.type==='checkbox'){ (o[e.name]=o[e.name]||[]); if(e.checked) o[e.name].push(e.value); }
+    else if(e.type==='radio'){ if(e.checked) o[e.name]=e.value; else if(!(e.name in o)) o[e.name]=''; }
+    else o[e.name]=e.value.trim();
+  });
+  o.__acks={}; fm.querySelectorAll('[data-ack]').forEach(e=>{ (o.__acks[e.dataset.ack]=o.__acks[e.dataset.ack]||[])[+e.dataset.i]=e.checked; });
+  return o;
+}
+function restore(o){
+  const fm=document.getElementById('fm');
+  fm.querySelectorAll('input[name],textarea[name]').forEach(e=>{ const v=o[e.name]; if(v==null) return; if(e.type==='checkbox') e.checked=Array.isArray(v)&&v.includes(e.value); else if(e.type==='radio') e.checked=v===e.value; else e.value=v; });
+  fm.querySelectorAll('[data-ack]').forEach(e=>{ e.checked=!!(o.__acks[e.dataset.ack]||[])[+e.dataset.i]; });
+  const a=ageOf(o.dob); document.getElementById('guard').hidden=!(a!==null&&a<18);
+}
+function sigData(){
+  const cv=document.getElementById('sig'); const out=document.createElement('canvas'); out.width=420; out.height=135;
+  const x=out.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,420,135); x.drawImage(cv,0,0,420,135); return out.toDataURL('image/jpeg',.6);
+}
+async function submit(e){
+  e.preventDefault();
+  const msg=document.getElementById('msg'); msg.innerHTML='';
+  const d=collect(); const forms=inv.forms;
+  const reqKeys=['full_name','dob','phone','email'];
+  SECTIONS.forEach(s=>s[2].forEach(q=>{ if(q[6]&&q[1].some(f=>forms.includes(f))) reqKeys.push(q[0]); }));
+  const miss=reqKeys.filter(k=>!d[k]||(Array.isArray(d[k])&&!d[k].length));
+  if(forms.includes('F004')&&!d.photo_consent) miss.push('photo_consent');
+  const age=ageOf(d.dob), minor=age!==null&&age<18;
+  const gname=minor?document.getElementById('g_name').value.trim():'', grel=minor?document.getElementById('g_rel').value.trim():'';
+  if(minor&&(!gname||!grel)) miss.push('guardian');
+  const sname=document.getElementById('s_name').value.trim();
+  if(!sname) miss.push('s_name');
+  if(miss.length){ msg.innerHTML=`<div class="err">${esc(L('missing'))}</div>`; return; }
+  const acksOk=forms.filter(f=>CONSENTS[f]).every(f=>(d.__acks[f]||[]).length===CONSENTS[f].en[1].length&&d.__acks[f].every(Boolean));
+  if(!acksOk){ msg.innerHTML=`<div class="err">${esc(L('ack'))}</div>`; return; }
+  if(strokes<8){ msg.innerHTML=`<div class="err">${esc(L('sigreq'))}</div>`; return; }
+  const consentTexts={}; forms.filter(f=>CONSENTS[f]).forEach(f=>consentTexts[f]={title:CONSENTS[f][lang][0],items:CONSENTS[f][lang][1],agreed:true});
+  if(forms.includes('F004')) consentTexts.photo={text:PHOTO[lang][1],answer:d.photo_consent};
+  const acks=d.__acks; delete d.__acks;
+  const payload={version:VERSION, lang, answers:d, consents:consentTexts, minor, guardian:minor?{name:gname,relationship:grel}:null, signedAt:new Date().toISOString(), tz:Intl.DateTimeFormat().resolvedOptions().timeZone||''};
+  const go=document.getElementById('go'); go.disabled=true; go.textContent=L('sending');
+  try{
+    const r=await rpc('submit_forms',{p_token:token,p_data:payload,p_signature:sigData(),p_name:minor?gname:sname,p_lang:lang,p_ua:navigator.userAgent});
+    if(!r||!r.ok) throw new Error(r&&r.error||'fail');
+    main.innerHTML=`<div class="card" style="text-align:center;padding:36px"><h1>✓</h1><p>${esc(L('done'))}</p></div>`;
+    try{ history.replaceState(null,'',location.pathname); }catch(x){}
+  }catch(err){
+    go.disabled=false; go.textContent=L('submit');
+    msg.innerHTML=`<div class="err">${esc(String(err.message)==='expired'?L('bad'):L('fail'))}</div>`;
+  }
+}
+(async()=>{
+  const m=(location.hash||'').match(/t=([A-Za-z0-9_-]{30,100})/);
+  token=m?m[1]:'';
+  const nl=(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en';
+  if(!token){ lang=nl; main.innerHTML=`<div class="card"><p>${esc(L('bad'))}</p></div>`; return; }
+  try{
+    inv=await rpc('get_invite',{p_token:token});
+    if(!inv||!inv.ok){ lang=nl; main.innerHTML=`<div class="card"><p>${esc(L('bad'))}</p></div>`; return; }
+    lang=inv.lang==='en'?'en':'pt';
+    inv.forms=(inv.forms||[]).filter(f=>FORMS[f]);
+    render();
+  }catch(e){ lang=nl; main.innerHTML=`<div class="card"><p>${esc(L('fail'))}</p></div>`; }
+})();
+}
+</script>
+</body>
+</html>
