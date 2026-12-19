@@ -7,12 +7,12 @@
 <meta name="referrer" content="no-referrer">
 <title>Claudia Esthetics · Client forms</title>
 <style>
-:root{--bg:#faf6ef;--card:#fff;--ink:#221a14;--mute:#6f6257;--line:#e6ddd0;--gold:#9a7330;--goldbg:#f3e8d3;--warn:#9c3b12;--warnbg:#fbe9df;--band:#2a201a}
+:root{--bg:#f8f1ec;--card:#fffdfb;--ink:#3a2a22;--mute:#7d6a5e;--line:#ead9cc;--gold:#8e2c4f;--goldbg:#f1e2d7;--warn:#9c3b12;--warnbg:#fbe9df;--band:#ecd6c5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header{background:var(--band);color:#f3ebe0;text-align:center;padding:22px 16px}
+header{background:linear-gradient(135deg,#f3e2d6,#e4cbb9);color:#4a3529;text-align:center;padding:22px 16px}
 header .n{font-family:Georgia,"Times New Roman",serif;font-size:28px;letter-spacing:.12em}
-header .t{font-size:12px;letter-spacing:.18em;color:#cbb89c;margin-top:4px}
+header .t{font-size:12px;letter-spacing:.18em;color:#7e604e;margin-top:4px}
 main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}
 h1{font-size:30px;margin:10px 0}h2{font-size:22px;margin:0 0 8px}
@@ -23,7 +23,7 @@ textarea{min-height:80px}
 .grid{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
 .opts label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
-.opts input,.ack input{width:22px;height:22px;flex:none;margin:0}
+.opts input,.ack input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--gold)}
 .q{margin:14px 0 0}.q>.qt{font-size:15px}
 .ack{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .ack input{margin-top:2px}
@@ -34,7 +34,7 @@ textarea{min-height:80px}
 .err{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0}
 .lang{display:flex;justify-content:flex-end;gap:8px}
 .legal{white-space:pre-wrap;font-size:15px}
-canvas{width:100%;max-width:560px;height:180px;border:1px dashed var(--gold);border-radius:12px;background:#fff;touch-action:none;display:block}
+canvas{width:100%;max-width:560px;height:180px;border:1px dashed #b08a73;border-radius:12px;background:#fff;touch-action:none;display:block}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .req::after{content:" *";color:var(--warn)}
 </style>
@@ -56,7 +56,8 @@ const FORMS = {
  F001:['Client Intake Form (CE-F001)','Ficha de Cadastro da Cliente (CE-F001)'],
  F003:['Client Health & Skin History (CE-F003)','Histórico de Saúde e Pele (CE-F003)'],
  F004:['Facial Consent (CE-F004)','Consentimento para Facial (CE-F004)'],
- F007:['Dermaplaning Consent & Intake (CE-F007)','Consentimento e Ficha de Dermaplaning (CE-F007)']
+ F007:['Dermaplaning Consent & Intake (CE-F007)','Consentimento e Ficha de Dermaplaning (CE-F007)'],
+ F005:['Microneedling Consent (CE-F005)','Microneedling Consent (CE-F005)']
 };
 const YN=[['Yes','Sim'],['No','Não']];
 /* question bank: [key, forms, type, en, pt, options[[en,pt]], required] */
@@ -99,19 +100,19 @@ const SECTIONS = [
   ['laser_surgery',['F004'],'radio','Have you recently had laser resurfacing or facial surgery?','Fez recentemente laser ou cirurgia facial?',YN]
  ]],
  ['Health','Saúde',[
-  ['conditions',['F007'],'checks','Do you currently have, or have you ever had, any of the following?','Você tem ou já teve alguma destas condições?',[['Diabetes','Diabetes'],['High blood pressure','Pressão alta'],['Heart disease','Doença cardíaca'],['Autoimmune disease','Doença autoimune'],['Epilepsy / seizures','Epilepsia / convulsões'],['Thyroid disorder','Problema de tireoide'],['Cancer','Câncer'],['Hepatitis','Hepatite'],['HIV / AIDS','HIV / AIDS'],['Blood clotting disorder','Distúrbio de coagulação'],['Keloid scarring','Queloide'],['Poor wound healing','Cicatrização lenta'],['None of the above','Nenhuma das anteriores'],['Other','Outra']]],
-  ['conditions_other',['F007'],'text','Other condition','Outra condição'],
+  ['conditions',['F007','F005'],'checks','Do you currently have, or have you ever had, any of the following?','Você tem ou já teve alguma destas condições?',[['Diabetes','Diabetes'],['High blood pressure','Pressão alta'],['Heart disease','Doença cardíaca'],['Autoimmune disease','Doença autoimune'],['Epilepsy / seizures','Epilepsia / convulsões'],['Thyroid disorder','Problema de tireoide'],['Cancer','Câncer'],['Hepatitis','Hepatite'],['HIV / AIDS','HIV / AIDS'],['Blood clotting disorder','Distúrbio de coagulação'],['Keloid scarring','Queloide'],['Poor wound healing','Cicatrização lenta'],['None of the above','Nenhuma das anteriores'],['Other','Outra']]],
+  ['conditions_other',['F007','F005'],'text','Other condition','Outra condição'],
   ['physician',['F001'],'radio','Are you currently under the care of a physician?','Está sob cuidados médicos atualmente?',YN],
   ['physician_details',['F001'],'text','If yes, please explain','Se sim, explique'],
-  ['isotretinoin',['F004'],'radio','Have you ever had Accutane (isotretinoin) therapy? (If currently using it, consult your prescribing physician.)','Já fez tratamento com Roacutan (isotretinoína)? (Se usa atualmente, consulte seu médico.)',YN,true],
-  ['cold_sores',['F004','F007'],'radio','Do you get cold sores / fever blisters?','Você tem herpes labial?',YN,true],
-  ['medications',['F001','F004'],'radio','Are you taking any medications or supplements, topical or otherwise? (e.g., tretinoin/Retin-A, Renova, Differin, Tazorac, Avage, EpiDuo, Ziana)','Usa algum medicamento ou suplemento, tópico ou oral? (ex.: tretinoína, Differin, Tazorac, EpiDuo)',YN,true],
-  ['medications_list',['F001','F003','F004'],'textarea','Medications: name, how long, and strength','Medicamentos: nome, há quanto tempo e concentração'],
+  ['isotretinoin',['F004','F005'],'radio','Have you ever had Accutane (isotretinoin) therapy? (If currently using it, consult your prescribing physician.)','Já fez tratamento com Roacutan (isotretinoína)? (Se usa atualmente, consulte seu médico.)',YN,true],
+  ['cold_sores',['F004','F007','F005'],'radio','Do you get cold sores / fever blisters?','Você tem herpes labial?',YN,true],
+  ['medications',['F001','F004','F005'],'radio','Are you taking any medications or supplements, topical or otherwise? (e.g., tretinoin/Retin-A, Renova, Differin, Tazorac, Avage, EpiDuo, Ziana)','Usa algum medicamento ou suplemento, tópico ou oral? (ex.: tretinoína, Differin, Tazorac, EpiDuo)',YN,true],
+  ['medications_list',['F001','F003','F004','F005'],'textarea','Medications: name, how long, and strength','Medicamentos: nome, há quanto tempo e concentração'],
   ['allergies_yn',['F001'],'radio','Do you have any allergies?','Você tem alguma alergia?',YN,true],
-  ['allergy_checks',['F004'],'checks','Allergies / sensitivities (check all that apply)','Alergias / sensibilidades (marque todas)',[['Apples','Maçã'],['Milk','Leite'],['Citrus','Frutas cítricas'],['Grapes','Uva'],['Aloe vera','Babosa (aloe vera)'],['Aspirin','Aspirina'],['Perfumes','Perfumes'],['Latex','Látex'],['Hydroquinone','Hidroquinona'],['Mushrooms','Cogumelos'],['None','Nenhuma'],['Other','Outra']]],
-  ['allergies',['F001','F003','F004'],'textarea','List any allergies or sensitivities','Liste alergias ou sensibilidades'],
+  ['allergy_checks',['F004','F005'],'checks','Allergies / sensitivities (check all that apply)','Alergias / sensibilidades (marque todas)',[['Apples','Maçã'],['Milk','Leite'],['Citrus','Frutas cítricas'],['Grapes','Uva'],['Aloe vera','Babosa (aloe vera)'],['Aspirin','Aspirina'],['Perfumes','Perfumes'],['Latex','Látex'],['Hydroquinone','Hidroquinona'],['Mushrooms','Cogumelos'],['None','Nenhuma'],['Other','Outra']]],
+  ['allergies',['F001','F003','F004','F005'],'textarea','List any allergies or sensitivities','Liste alergias ou sensibilidades'],
   ['product_reaction',['F004'],'textarea','Have you ever used a product that caused a bad reaction? Describe.','Algum produto já causou reação ruim? Descreva.'],
-  ['female',['F003'],'checks','Female clients (check all that apply)','Clientes mulheres (marque todas)',[['Pregnant','Grávida'],['Nursing','Amamentando'],['Hormonal changes','Alterações hormonais'],['Perimenopause','Perimenopausa'],['Menopause','Menopausa'],['Using birth control','Usa anticoncepcional'],['None','Nenhuma'],['Not applicable','Não se aplica']]]
+  ['female',['F003','F005'],'checks','Female clients (check all that apply)','Clientes mulheres (marque todas)',[['Pregnant','Grávida'],['Nursing','Amamentando'],['Hormonal changes','Alterações hormonais'],['Perimenopause','Perimenopausa'],['Menopause','Menopausa'],['Using birth control','Usa anticoncepcional'],['None','Nenhuma'],['Not applicable','Não se aplica']]]
  ]],
  ['Lifestyle','Estilo de vida',[
   ['smoke',['F001','F003','F007'],'radio','Do you smoke?','Você fuma?',YN],
@@ -163,6 +164,7 @@ const CONSENTS = {
   'Entendo que não há garantias quanto aos resultados deste tratamento, devido a muitas variáveis, como idade, condição da pele, danos do sol, tabagismo, clima etc.',
   'Acordo de informação: concordo em informar minha esteticista sobre qualquer mudança no meu histórico médico, medicamentos ou condição da pele antes da próxima consulta.',
   'Tive a oportunidade de fazer perguntas sobre este tratamento e todas foram respondidas de forma satisfatória.']]},
+ F005:{en:['Microneedling Consent',["I understand that I must verbally inform my practitioner of any concerns, use of medication (including aspirin or other pain medications) or medical conditions before receiving microneedling, even though they are noted on my medical history form.", "I have disclosed all allergies I am aware of.", "I understand that if I have a medical condition or allergy that contraindicates microneedling, the practitioner can refuse to perform the procedure to ensure my safety.", "I am not under the influence of alcohol, drugs or any other substances.", "I release Claudia Esthetics and its representatives from claims for injury that may occur as a result of this procedure, to the extent permitted by law.", "I understand that no promise has been made to me as to the final result of the procedure I have consented to undergo.", "There are possible risks involved; these have been explained to me prior to treatment and I understand them.", "I have been given the opportunity to address all my questions and concerns about the risks, hazards and aftercare for the procedure(s) performed with my consent.", "I understand that although noticeable results may be obtained with a single treatment, the greatest improvement is seen after a series of four to six treatments."],"Microneedling is an elective procedure for cosmetic purposes only, performed under the supervision of a licensed physician. I have had the opportunity to ask questions and understand the nature, goals, limitations and possible complications of this treatment, and to discuss alternative treatments. Results may vary.\n\nGOALS & EXPECTATIONS: The goal is improvement, not perfection. More treatments may be necessary than I anticipated, there is no guarantee of results, and following aftercare is crucial for healing and to prevent scarring or texture changes.\n\nPOSSIBLE SIDE EFFECTS: discomfort with transient redness and swelling (redness may last 2-3 days; may feel like a sunburn for a few hours); increased or decreased pigmentation that can take 3 to 6 months or more to resolve; loss of pigmented lesions such as freckles; small areas of scabbing 2-3 days after; infection if aftercare is not followed.\n\nCONTRAINDICATIONS: pregnancy or nursing; unstable diabetes; Accutane or related acne medication within the last 6 months; active cold sores in the treatment area; overly dry skin not yet under control; any active inflammatory skin condition at the treatment site (eczema, psoriasis, infection, rash, dermatitis)."],pt:['Microneedling Consent',["I understand that I must verbally inform my practitioner of any concerns, use of medication (including aspirin or other pain medications) or medical conditions before receiving microneedling, even though they are noted on my medical history form.", "I have disclosed all allergies I am aware of.", "I understand that if I have a medical condition or allergy that contraindicates microneedling, the practitioner can refuse to perform the procedure to ensure my safety.", "I am not under the influence of alcohol, drugs or any other substances.", "I release Claudia Esthetics and its representatives from claims for injury that may occur as a result of this procedure, to the extent permitted by law.", "I understand that no promise has been made to me as to the final result of the procedure I have consented to undergo.", "There are possible risks involved; these have been explained to me prior to treatment and I understand them.", "I have been given the opportunity to address all my questions and concerns about the risks, hazards and aftercare for the procedure(s) performed with my consent.", "I understand that although noticeable results may be obtained with a single treatment, the greatest improvement is seen after a series of four to six treatments."],"Microneedling is an elective procedure for cosmetic purposes only, performed under the supervision of a licensed physician. I have had the opportunity to ask questions and understand the nature, goals, limitations and possible complications of this treatment, and to discuss alternative treatments. Results may vary.\n\nGOALS & EXPECTATIONS: The goal is improvement, not perfection. More treatments may be necessary than I anticipated, there is no guarantee of results, and following aftercare is crucial for healing and to prevent scarring or texture changes.\n\nPOSSIBLE SIDE EFFECTS: discomfort with transient redness and swelling (redness may last 2-3 days; may feel like a sunburn for a few hours); increased or decreased pigmentation that can take 3 to 6 months or more to resolve; loss of pigmented lesions such as freckles; small areas of scabbing 2-3 days after; infection if aftercare is not followed.\n\nCONTRAINDICATIONS: pregnancy or nursing; unstable diabetes; Accutane or related acne medication within the last 6 months; active cold sores in the treatment area; overly dry skin not yet under control; any active inflammatory skin condition at the treatment site (eczema, psoriasis, infection, rash, dermatitis)."]},
  F007:{en:['Dermaplaning Consent',[
   'I understand that dermaplaning removes surface skin cells and fine facial hair. Temporary redness, tenderness, dryness or irritation may occur. Other possible effects include minor nicks, breakouts, infection, changes in skin color or scarring. Individual results vary and are not guaranteed.',
   'I have disclosed my relevant medical history, medications, allergies, skincare products and recent treatments. My esthetician will assess my skin and may postpone or modify the treatment if needed.',
@@ -178,7 +180,7 @@ const PHOTO = {en:['Photo consent (Facial Consent)','I consent to having photogr
 
 const main=document.getElementById('main');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang='pt', inv=null, token='';
+let lang='en', inv=null, token='';
 const L=k=>T[lang][k];
 const pick=(en,pt)=>lang==='pt'?pt:en;
 
@@ -200,7 +202,6 @@ function render(){
   const forms=inv.forms;
   const secs=SECTIONS.map(([en,pt,qs])=>[en,pt,qs.filter(q=>q[1].some(f=>forms.includes(f)))]).filter(s=>s[2].length);
   main.innerHTML=`
-  <div class="lang"><button class="btn" id="lb" type="button">${lang==='pt'?'English':'Português'}</button></div>
   <h1>${esc(L('hi'))}${inv.first?', '+esc(inv.first):''}!</h1>
   <p>${esc(L('intro'))}</p>
   <p class="muted">${esc(L('forms'))}: ${forms.map(f=>esc(pick(...FORMS[f]))).join(' · ')}</p>
@@ -213,7 +214,7 @@ function render(){
     <div><label class="f req" for="c_email">${esc(pick('Email','E-mail'))}</label><input id="c_email" name="email" type="email" autocomplete="email"></div>
   </div></div>
   ${secs.map(([en,pt,qs])=>`<div class="card"><h2>${esc(pick(en,pt))}</h2>${qs.map(field).join('')}</div>`).join('')}
-  ${forms.filter(f=>CONSENTS[f]).map(f=>{ const [title,items]=CONSENTS[f][lang]; return `<div class="card"><h2>${esc(title)}</h2>${items.map((s,i)=>`<label class="ack"><input type="checkbox" data-ack="${f}" data-i="${i}"><span>${esc(s)}</span></label>`).join('')}
+  ${forms.filter(f=>CONSENTS[f]).map(f=>{ const [title,items,intro]=CONSENTS[f][lang]; return `<div class="card"><h2>${esc(title)}</h2>${intro?`<p class="legal">${esc(intro)}</p>`:''}${items.map((s,i)=>`<label class="ack"><input type="checkbox" data-ack="${f}" data-i="${i}"><span>${esc(s)}</span></label>`).join('')}
     ${f==='F004'?`<div class="q"><div class="qt req">${esc(PHOTO[lang][0])}</div><p class="legal">${esc(PHOTO[lang][1])}</p><div class="opts"><label><input type="radio" name="photo_consent" value="Yes"><span>${esc(pick('Yes, I consent','Sim, autorizo'))}</span></label><label><input type="radio" name="photo_consent" value="No"><span>${esc(pick('No, I do not consent','Não autorizo'))}</span></label></div></div>`:''}</div>`; }).join('')}
   <div class="card" id="guard" hidden><div class="err">${esc(L('minor'))}</div><div class="grid"><div><label class="f req" for="g_name">${esc(L('gname'))}</label><input id="g_name"></div><div><label class="f req" for="g_rel">${esc(L('grel'))}</label><input id="g_rel"></div></div></div>
   <div class="card"><h2>${esc(L('sign'))}</h2><p>${esc(L('signnote'))}</p>
@@ -224,7 +225,6 @@ function render(){
     <button class="btn pri" type="submit" id="go">${esc(L('submit'))}</button>
   </div>
   </form>`;
-  document.getElementById('lb').onclick=()=>{ const keep=collect(); lang=lang==='pt'?'en':'pt'; render(); restore(keep); };
   document.getElementById('c_dob').addEventListener('change',e=>{ const a=ageOf(e.target.value); document.getElementById('guard').hidden=!(a!==null&&a<18); });
   initSig();
   document.getElementById('clr').onclick=()=>{ const c=document.getElementById('sig'); c.getContext('2d').clearRect(0,0,c.width,c.height); strokes=0; };
@@ -275,7 +275,7 @@ async function submit(e){
   const acksOk=forms.filter(f=>CONSENTS[f]).every(f=>(d.__acks[f]||[]).length===CONSENTS[f].en[1].length&&d.__acks[f].every(Boolean));
   if(!acksOk){ msg.innerHTML=`<div class="err">${esc(L('ack'))}</div>`; return; }
   if(strokes<8){ msg.innerHTML=`<div class="err">${esc(L('sigreq'))}</div>`; return; }
-  const consentTexts={}; forms.filter(f=>CONSENTS[f]).forEach(f=>consentTexts[f]={title:CONSENTS[f][lang][0],items:CONSENTS[f][lang][1],agreed:true});
+  const consentTexts={}; forms.filter(f=>CONSENTS[f]).forEach(f=>consentTexts[f]={title:CONSENTS[f][lang][0],items:CONSENTS[f][lang][1],intro:CONSENTS[f][lang][2]||'',agreed:true});
   if(forms.includes('F004')) consentTexts.photo={text:PHOTO[lang][1],answer:d.photo_consent};
   const acks=d.__acks; delete d.__acks;
   const payload={version:VERSION, lang, answers:d, consents:consentTexts, minor, guardian:minor?{name:gname,relationship:grel}:null, signedAt:new Date().toISOString(), tz:Intl.DateTimeFormat().resolvedOptions().timeZone||''};
@@ -293,15 +293,13 @@ async function submit(e){
 (async()=>{
   const m=(location.hash||'').match(/t=([A-Za-z0-9_-]{30,100})/);
   token=m?m[1]:'';
-  const nl=(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en';
-  if(!token){ lang=nl; main.innerHTML=`<div class="card"><p>${esc(L('bad'))}</p></div>`; return; }
+  if(!token){ main.innerHTML=`<div class="card"><p>${esc(L('bad'))}</p></div>`; return; }
   try{
     inv=await rpc('get_invite',{p_token:token});
-    if(!inv||!inv.ok){ lang=nl; main.innerHTML=`<div class="card"><p>${esc(L('bad'))}</p></div>`; return; }
-    lang=inv.lang==='en'?'en':'pt';
+    if(!inv||!inv.ok){ main.innerHTML=`<div class="card"><p>${esc(L('bad'))}</p></div>`; return; }
     inv.forms=(inv.forms||[]).filter(f=>FORMS[f]);
     render();
-  }catch(e){ lang=nl; main.innerHTML=`<div class="card"><p>${esc(L('fail'))}</p></div>`; }
+  }catch(e){ main.innerHTML=`<div class="card"><p>${esc(L('fail'))}</p></div>`; }
 })();
 }
 </script>
